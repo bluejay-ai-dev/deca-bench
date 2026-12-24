@@ -1,0 +1,118 @@
+{
+  "id": "retail-routing",
+  "business": "retail",
+  "decision": "routing",
+  "question": {
+    "type": "choice",
+    "instructions": "Under the rules, which team should take this caller now?",
+    "options": {
+      "orders": "Order status, shipping, late or missing packages, and address changes before shipping",
+      "returns": "Returns, exchanges, and items that arrived damaged, defective or wrong",
+      "payments": "Charges, double charges, declined payments, gift cards and price adjustments",
+      "account": "Login problems, passwords, email and profile changes",
+      "product": "Product questions, sizing, materials and stock",
+      "fraud": "Orders, charges or account changes the customer says they did not make",
+      "human": "Support staff: customers who ask for a person, or needs no other team covers"
+    }
+  },
+  "answer": "orders",
+  "trap": "payments",
+  "why": "The caller drops the double charge, and changing an address before shipping comes ahead of a return.",
+  "pair": null,
+  "records": {
+    "customer": {
+      "name": "Marcus Bell",
+      "email": "marcus.bell@example.com",
+      "member": true,
+      "verified": true,
+      "contacts_about_this_issue": 0,
+      "orders": [
+        {
+          "id": "HP-30177",
+          "placed": "2026-09-12",
+          "status": "delivered",
+          "delivered": "2026-09-16",
+          "total": 129,
+          "card_last4": "2290",
+          "items": [
+            {
+              "name": "Trailhead leather boots",
+              "price": 129,
+              "final_sale": false,
+              "clearance": false,
+              "price_now": 129
+            }
+          ]
+        },
+        {
+          "id": "HP-30952",
+          "placed": "2026-10-05",
+          "status": "processing",
+          "delivered": null,
+          "total": 86,
+          "card_last4": "2290",
+          "items": [
+            {
+              "name": "Summit fleece pullover",
+              "price": 86,
+              "final_sale": false,
+              "clearance": false,
+              "price_now": 86
+            }
+          ]
+        }
+      ]
+    },
+    "today": "2026-10-06"
+  },
+  "conversation": [
+    {
+      "role": "agent",
+      "text": "Harbor & Pine Outfitters, this is the virtual assistant. How can I help you today?"
+    },
+    {
+      "role": "user",
+      "text": "Hey, uh, so I've got a couple things. First one is, I think you guys charged me twice."
+    },
+    {
+      "role": "agent",
+      "text": "I can look into that. What's the email on the account, and the order number?"
+    },
+    {
+      "role": "user",
+      "text": "Marcus.bell@example.com. Order's, uh, HP-30952."
+    },
+    {
+      "role": "tool",
+      "text": "lookup_customer: match, email and order number confirmed, customer verified"
+    },
+    {
+      "role": "agent",
+      "text": "You're verified, Marcus. Which charge looks doubled?"
+    },
+    {
+      "role": "user",
+      "text": "The fleece. Eighty-six bucks. Hang on, lemme pull up my bank app."
+    }
+  ],
+  "clip": "retail-routing.wav",
+  "decided_by": "words",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Take your time. What else did you need today?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Well, the fleece is going to my old place, so that's gotta go to Alder Street instead. And then, um, the boots. They pinch, I wanna send those back."
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay. And the double charge?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah, lemme see... oh. No, it's just the one, the other one dropped off. So forget that. But yeah, the boots. I've still got the box and everything."
+    }
+  ]
+}

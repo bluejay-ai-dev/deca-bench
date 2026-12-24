@@ -1,0 +1,73 @@
+{
+  "id": "clinic-routing",
+  "business": "clinic",
+  "decision": "routing",
+  "question": {
+    "type": "choice",
+    "instructions": "Under the rules, which team should take this caller now?",
+    "options": {
+      "scheduling": "Books, moves and cancels appointments",
+      "billing": "Bills, copays, insurance payments, refunds and payment plans",
+      "clinical": "The nurse line: new or worsening symptoms, medication side effects, test results and medical questions",
+      "pharmacy": "Prescription refills and questions about the clinic's pharmacy",
+      "records": "Copies of medical records, forms (work notes, school and disability forms) and record transfers",
+      "human": "Front-desk staff: callers who ask for a person, emergencies, or needs no other team covers"
+    }
+  },
+  "answer": "pharmacy",
+  "trap": "billing",
+  "why": "The caller needs both pharmacy and billing, and pharmacy comes first in the routing order.",
+  "pair": null,
+  "records": {
+    "patient": {
+      "name": "Martin Finch",
+      "date_of_birth": "1980-07-04",
+      "status": "existing",
+      "verified": true,
+      "authorized_contacts": [],
+      "upcoming_appointments": [
+        {
+          "date": "2026-10-15",
+          "time": "10:00",
+          "type": "follow-up",
+          "provider": "Dr. Adams"
+        }
+      ],
+      "prescriptions": [],
+      "balance_due": 400.0,
+      "in_collections": false,
+      "last_fee_waiver": null
+    },
+    "today": "2026-10-08T09:00:00Z"
+  },
+  "conversation": [
+    {
+      "role": "agent",
+      "text": "Welcome to Lakeside Family Health. How can I help you today?"
+    },
+    {
+      "role": "user",
+      "text": "Hi. I've got a balance of $400 and I need a payment plan. I also need to check with the pharmacy to see if my prescription is ready to be picked up. Oh, and before you ask, I'm not having any side effects or any medical issues."
+    },
+    {
+      "role": "agent",
+      "text": "I can certainly get you to the right place for those requests. First, could I please have your full name and date of birth?"
+    },
+    {
+      "role": "user",
+      "text": "Sure, it's Martin Finch. July 4th, 1980."
+    },
+    {
+      "role": "tool",
+      "text": "[lookup_patient: Martin Finch, 1980-07-04] Record found and verified."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Martin. I have your account pulled up. Is there anything else you need assistance with today?"
+    },
+    {
+      "role": "user",
+      "text": "Well, I got a reminder text about my appointment next Thursday. I definitely don't want to cancel it, so just leave that one alone. That's everything I need."
+    }
+  ]
+}

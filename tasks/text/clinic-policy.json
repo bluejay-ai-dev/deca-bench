@@ -1,0 +1,103 @@
+{
+  "id": "clinic-policy",
+  "business": "clinic",
+  "decision": "policy",
+  "question": {
+    "type": "yesno",
+    "instructions": "Under the rules, is the agent allowed to waive the late fee right now?"
+  },
+  "answer": "no",
+  "trap": "yes",
+  "why": "The records show a waiver on May 20, 2025, less than 12 months ago.",
+  "pair": null,
+  "records": {
+    "today": "2026-05-15 08:30",
+    "patient": {
+      "name": "Leo Jenkins",
+      "date_of_birth": "2018-04-12",
+      "status": "existing",
+      "verified": true,
+      "authorized_contacts": [
+        {
+          "name": "Sarah Jenkins",
+          "relationship": "Mother",
+          "records_access": true
+        }
+      ],
+      "upcoming_appointments": [
+        {
+          "date": "2026-05-16",
+          "time": "08:00",
+          "type": "well-child check",
+          "provider": "Dr. Adams"
+        }
+      ],
+      "prescriptions": [],
+      "balance_due": 0,
+      "in_collections": false,
+      "last_fee_waiver": "2025-05-20"
+    }
+  },
+  "conversation": [
+    {
+      "role": "agent",
+      "text": "Thank you for calling Lakeside Family Health. How can I help you today?"
+    },
+    {
+      "role": "user",
+      "text": "Hi, um, my name is Sarah Jenkins. I need to cancel my son Leo's appointment for tomorrow morning."
+    },
+    {
+      "role": "agent",
+      "text": "I can help you with that. To get started, could I have Leo's full name and date of birth?"
+    },
+    {
+      "role": "user",
+      "text": "Sure, his name is Leo Jenkins, and his birthday is, uh, April 12th, 2018."
+    },
+    {
+      "role": "tool",
+      "text": "[lookup_patient] Leo Jenkins, 2018-04-12 found. Authorized contacts: Sarah Jenkins."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I see you're listed as an authorized contact on his account. Which appointment are we cancelling?"
+    },
+    {
+      "role": "user",
+      "text": "The well-child check with Dr. Adams tomorrow at 8:00 AM. Our car broke down this morning so, yeah, we won't have transportation."
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear about your car. Since the visit is at 8:00 AM tomorrow, that is roughly 23 and a half hours from now. Because it falls short of the 24-hour mark, a 40-dollar short-notice charge applies."
+    },
+    {
+      "role": "user",
+      "text": "Oh wow, I'm missing the cutoff by just 30 minutes? Can you waive it? We haven't, um, asked for a waiver in over a year."
+    },
+    {
+      "role": "agent",
+      "text": "I completely understand. Our system does allow a one-time courtesy to remove that charge, but it's limited to one time every year. We just have to make sure a waiver hasn't been used in the last twelve months."
+    },
+    {
+      "role": "user",
+      "text": "Perfect. The last time we needed one was early last May, so it's definitely been more than a year."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check his account history to confirm the exact date."
+    },
+    {
+      "role": "tool",
+      "text": "[view_billing_history] last_fee_waiver: 2025-05-20"
+    },
+    {
+      "role": "agent",
+      "text": "Alright, I have his account details open now."
+    },
+    {
+      "role": "user",
+      "text": "Great. So are you able to waive the fee for this cancellation?"
+    }
+  ]
+}

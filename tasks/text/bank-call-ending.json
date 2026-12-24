@@ -1,0 +1,115 @@
+{
+  "id": "bank-call-ending",
+  "business": "bank",
+  "decision": "call_ending",
+  "question": {
+    "type": "choice",
+    "instructions": "Under the rules, can the agent end the call now?",
+    "options": {
+      "ready": "The agent may end the call now",
+      "recap_missing": "Not yet: the agent hasn't recapped what was done",
+      "reference_missing": "Not yet: a required confirmation or reference number wasn't given",
+      "open_request": "Not yet: a caller request is still unresolved",
+      "caller_not_done": "Not yet: the caller is still talking or asked something new"
+    }
+  },
+  "answer": "reference_missing",
+  "trap": "ready",
+  "why": "The agent recapped the card block but never read out its reference number.",
+  "pair": null,
+  "records": {
+    "customer": {
+      "name": "Marcus Thorne",
+      "date_of_birth": "1985-10-12",
+      "ssn_last4": "4829",
+      "phone_on_file": "555-0199",
+      "verified": true,
+      "verification_failures": 0,
+      "accounts": [
+        {
+          "type": "checking",
+          "last4": "1044",
+          "opened": "2022-03-10",
+          "balance": "4020.50",
+          "pending_transactions": 0,
+          "overdraft_refunds": []
+        }
+      ],
+      "cards": [
+        {
+          "last4": "9932",
+          "status": "blocked",
+          "daily_limit": "1000"
+        }
+      ],
+      "joint_owners": [],
+      "authorized_users": [],
+      "loans": [],
+      "recent_transactions": [],
+      "wire_recipients": []
+    },
+    "today": "2026-08-14T10:30:00Z"
+  },
+  "conversation": [
+    {
+      "role": "agent",
+      "text": "Welcome to Cedar Ridge Community Bank. How can I help you today?"
+    },
+    {
+      "role": "user",
+      "text": "Hi, I thought my wallet was stolen yesterday. But I found it under my car seat this morning."
+    },
+    {
+      "role": "agent",
+      "text": "I'm glad you found your wallet. Are all your cards and IDs still inside it?"
+    },
+    {
+      "role": "user",
+      "text": "Almost everything. My debit card fell out somewhere and it's definitely missing. I don't want to cancel my whole checking account or anything, just the card. It's not the account that's the problem."
+    },
+    {
+      "role": "agent",
+      "text": "I can certainly help you secure that missing card. To start, may I have your full name?"
+    },
+    {
+      "role": "user",
+      "text": "It's Marcus Thorne."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Marcus. And to verify your identity, could you provide your date of birth and the last four digits of your Social Security number?"
+    },
+    {
+      "role": "user",
+      "text": "Sure, October 12, 1985, and 4829."
+    },
+    {
+      "role": "tool",
+      "text": "lookup_customer(name=\"Marcus Thorne\", dob=\"1985-10-12\", ssn_last4=\"4829\") -> Verified, checking account open, card 9932 active"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. I see your debit card ending in 9932. Just to be completely sure, have you noticed any charges on your account that you didn't make?"
+    },
+    {
+      "role": "user",
+      "text": "No, I've been checking the app, and there's nothing out of the ordinary. No unauthorized charges at all."
+    },
+    {
+      "role": "agent",
+      "text": "That's good to hear. I will go ahead and block the card ending in 9932, and order a standard replacement for you. It's free and takes 5 to 7 business days."
+    },
+    {
+      "role": "tool",
+      "text": "block_card(\"9932\") -> Success. Card blocked and replacement ordered. Ref: BK-77291."
+    },
+    {
+      "role": "agent",
+      "text": "To recap, I have blocked your missing debit card to secure your account, and ordered a standard replacement to be mailed to you. Is there anything else I can assist you with today?"
+    },
+    {
+      "role": "user",
+      "text": "No, that's everything I needed. Thank you so much for your help."
+    }
+  ]
+}

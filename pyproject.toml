@@ -1,0 +1,24 @@
+[project]
+name = "deca-bench"
+version = "1.0.0"
+description = "DECA: Decision Evals for Conversational Agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.9",
+    "modal>=1.5",
+]
+
+[project.scripts]
+deca = "deca.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deca"]

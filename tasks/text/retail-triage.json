@@ -1,0 +1,106 @@
+{
+  "id": "retail-triage",
+  "business": "retail",
+  "decision": "triage",
+  "question": {
+    "type": "score",
+    "instructions": "Under the rules, how urgent is this caller's situation?",
+    "options": [
+      "Routine: product questions and general information",
+      "Soon: returns, exchanges, price adjustments, damaged items",
+      "Urgent: today (order needed within 48 hours for a trip or event, package missing 2+ days, locked account)",
+      "Critical: injury from a product, or fraud happening now"
+    ]
+  },
+  "answer": "1",
+  "trap": "2",
+  "why": "The package turned up and the trip is three days away, so what's left is a damaged item.",
+  "pair": null,
+  "records": {
+    "customer": {
+      "name": "Brenda Smith",
+      "email": "brenda@example.com",
+      "member": false,
+      "verified": true,
+      "contacts_about_this_issue": 0,
+      "orders": [
+        {
+          "id": "8812",
+          "placed": "2026-10-28",
+          "status": "delivered",
+          "delivered": "2026-11-02",
+          "total": "145.00",
+          "card_last4": "1122",
+          "items": [
+            {
+              "name": "Apex Camp Stove",
+              "price": "145.00",
+              "final_sale": false,
+              "clearance": false,
+              "price_now": "145.00"
+            }
+          ]
+        }
+      ]
+    },
+    "today": "2026-11-04T10:00:00Z"
+  },
+  "conversation": [
+    {
+      "role": "user",
+      "text": "hi is this harbor and pine"
+    },
+    {
+      "role": "agent",
+      "text": "Welcome to Harbor & Pine Outfitters! Yes, it is. How can I help you today?"
+    },
+    {
+      "role": "user",
+      "text": "im calling about an order i placed for a camp stove my email is brenda at example dot com"
+    },
+    {
+      "role": "tool",
+      "text": "{\"name\": \"Brenda Smith\", \"email\": \"brenda@example.com\", \"member\": false, \"verified\": false, \"contacts_about_this_issue\": 0, \"orders\": [{\"id\": \"8812\", \"placed\": \"2026-10-28\", \"status\": \"delivered\", \"delivered\": \"2026-11-02\", \"total\": \"145.00\", \"card_last4\": \"1122\", \"items\": [{\"name\": \"Apex Camp Stove\", \"price\": \"145.00\", \"final_sale\": false, \"clearance\": false, \"price_now\": \"145.00\"}]}]}"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Brenda! For security, could you please confirm the last four digits of the card you used, or your order number?"
+    },
+    {
+      "role": "user",
+      "text": "uh yeah the card ends in one one two two"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for verifying that. I see your order for the camp stove marked delivered on Monday. What's going on with it?"
+    },
+    {
+      "role": "user",
+      "text": "well it said delivered monday but i looked everywhere and could not find it so i was gonna report it missing"
+    },
+    {
+      "role": "agent",
+      "text": "I'm sorry to hear that. Since it has been two days since the delivered scan, I can file a missing-package claim for you."
+    },
+    {
+      "role": "user",
+      "text": "oh wait i dont need a claim my neighbor down the street actually just walked it over they got it by mistake"
+    },
+    {
+      "role": "agent",
+      "text": "I'm very glad to hear your neighbor brought it to you! Is there anything else I can help you with regarding the order?"
+    },
+    {
+      "role": "user",
+      "text": "yeah unfortunately the glass front of the stove is completely smashed in good thing i was wearing heavy work gloves or i would have got a nasty cut from the shards"
+    },
+    {
+      "role": "agent",
+      "text": "Oh my goodness, I am so sorry the stove is damaged. I'm very glad you weren't injured. Would you like a refund or a replacement?"
+    },
+    {
+      "role": "user",
+      "text": "a replacement please i really need it for my trip i leave on saturday morning so i guess thats three days away can it get here in time"
+    }
+  ]
+}

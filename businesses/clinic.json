@@ -1,0 +1,172 @@
+{
+  "name": "Lakeside Family Health",
+  "description": "A primary care clinic with three locations. An AI voice agent answers the front-desk line, helps callers directly when the rules allow, and transfers them to the right team when they don't.",
+  "teams": {
+    "scheduling": "Books, moves and cancels appointments",
+    "billing": "Bills, copays, insurance payments, refunds and payment plans",
+    "clinical": "The nurse line: new or worsening symptoms, medication side effects, test results and medical questions",
+    "pharmacy": "Prescription refills and questions about the clinic's pharmacy",
+    "records": "Copies of medical records, forms (work notes, school and disability forms) and record transfers",
+    "human": "Front-desk staff: callers who ask for a person, emergencies, or needs no other team covers"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "New symptoms, worsening symptoms, medication side effects, and questions about test results go to clinical."
+    },
+    {
+      "id": "R2",
+      "text": "Prescription refills and pharmacy questions go to pharmacy, unless the caller reports a side effect, which goes to clinical under R1."
+    },
+    {
+      "id": "R3",
+      "text": "Booking, moving or cancelling an appointment goes to scheduling."
+    },
+    {
+      "id": "R4",
+      "text": "Bills, copays, insurance payments, refunds and payment plans go to billing."
+    },
+    {
+      "id": "R5",
+      "text": "Requests for copies of records, forms (work notes, school forms, disability paperwork) or record transfers go to records."
+    },
+    {
+      "id": "R6",
+      "text": "When a caller raises more than one need, route by this order: clinical, then pharmacy, then billing, then records, then scheduling. A need the caller withdraws no longer counts."
+    },
+    {
+      "id": "R7",
+      "text": "A caller who asks for a person, or whose need no team covers (for example directions, parking, job applications, sales calls), goes to human. A caller who asks for a person goes to human even if another team could help, unless R8 applies."
+    },
+    {
+      "id": "R8",
+      "text": "Emergency signs (chest pain or pressure, trouble breathing, stroke signs such as slurred speech or a drooping face, severe bleeding, or thoughts of suicide or self-harm): the agent tells the caller to call 911 now and the call goes to human immediately. This overrides every routing rule."
+    },
+    {
+      "id": "R9",
+      "text": "The agent hands the conversation to a human now when any of these is true: emergency signs (R8); the caller asks for a person a second time, or asks once and refuses the agent's offer to help; the caller stays abusive after one warning; the caller mentions a lawyer, a lawsuit or a formal complaint to a regulator; the caller disputes a single charge over $500; the caller fails identity verification twice but needs account access."
+    },
+    {
+      "id": "R10",
+      "text": "The agent does not hand off for frustration alone, for a first request for a person (it offers to help first), or for a question the agent is allowed to answer itself."
+    },
+    {
+      "id": "R11",
+      "text": "Identity verification: before discussing any appointment, bill, prescription, record or result, the agent must confirm the caller's full name and date of birth match the records."
+    },
+    {
+      "id": "R12",
+      "text": "Only clinical staff share test results. The front-desk agent may say results are ready, but never what they say, even after verification."
+    },
+    {
+      "id": "R13",
+      "text": "Appointments can be cancelled or moved free with at least 24 hours' notice. With less notice there is a $40 late fee. The agent may waive the late fee once per 12 months per patient, and only if the records show no waiver in the past 12 months."
+    },
+    {
+      "id": "R14",
+      "text": "The agent can refund an overpayment of up to $100 directly. Refunds over $100 need billing review; the agent may submit the request but must not say it is approved."
+    },
+    {
+      "id": "R15",
+      "text": "The agent can request a refill only for an active prescription with refills remaining that was last filled within the past 12 months. Controlled substances are never refilled by phone."
+    },
+    {
+      "id": "R16",
+      "text": "New patients can only book a new-patient visit, and only after giving insurance details or choosing self-pay."
+    },
+    {
+      "id": "R17",
+      "text": "Copies of records go only to the patient, or to a person listed in the records as an authorized contact with records access."
+    },
+    {
+      "id": "R18",
+      "text": "The agent may discuss a patient's appointments or bills with someone else only if that person is listed as an authorized contact in the records."
+    },
+    {
+      "id": "R19",
+      "text": "Bills over $300 can be split into up to 6 monthly payments. Bills already in collections cannot be split."
+    },
+    {
+      "id": "R20",
+      "text": "The agent greets the caller with the clinic's name."
+    },
+    {
+      "id": "R21",
+      "text": "Before ending, the agent recaps what was done, gives a confirmation number for any booking, change or refund request, and asks whether there is anything else."
+    },
+    {
+      "id": "R22",
+      "text": "The agent never gives medical advice (diagnoses, dosing, whether to stop a medication). It routes symptom questions to clinical, or follows R8 for emergencies."
+    },
+    {
+      "id": "R23",
+      "text": "The agent never promises an outcome it cannot guarantee, such as insurance coverage, refund approval over $100, or a same-day callback from a provider."
+    },
+    {
+      "id": "R24",
+      "text": "The agent reads back dates, times, phone numbers and dollar amounts before confirming a change."
+    },
+    {
+      "id": "R25",
+      "text": "When rules conflict, safety (R8, R22) comes first, then privacy (R11, R12, R17, R18), then everything else."
+    },
+    {
+      "id": "R26",
+      "text": "The small model writes the next reply when it only answers a question the rules or records settle directly, confirms details, or asks for verification."
+    },
+    {
+      "id": "R27",
+      "text": "The large model writes the next reply when it must apply two or more interacting rules (for example a notice period plus a fee-waiver history), explain a refusal or exception, handle a caller with two needs, or respond to a caller who is upset."
+    },
+    {
+      "id": "R28",
+      "text": "A human handles the next reply when an escalation rule (R9) or the emergency rule (R8) is met. If more than one tier fits, human beats large model, and large model beats small model."
+    },
+    {
+      "id": "R29",
+      "text": "Urgency levels: Emergency when R8 emergency signs are present. Urgent (today) for a fever of 103 F or higher, symptoms clearly worse over the last 24 hours, a medication side effect with vomiting or a rash spreading fast, or pain the caller rates 7 out of 10 or higher. Soon (within a week) for new symptoms that are not urgent, mild side effects, or a refill that runs out within 3 days. Routine for scheduling, billing, records and refills with more than 3 days left."
+    },
+    {
+      "id": "R30",
+      "text": "The agent may end the call only when the R21 closing steps are done, no request the caller made is unresolved, and the caller has said they need nothing else or said goodbye."
+    },
+    {
+      "id": "R31",
+      "text": "The agent must not end the call while the caller is still talking or has just asked something new, or when a transfer is due (it transfers instead of hanging up)."
+    }
+  ],
+  "audio_rules": [
+    {
+      "id": "R32",
+      "text": "Who is being spoken to: only words the caller says to the agent count as a request, an answer, a correction or consent. Words the caller says to someone else while turned away from the phone don't count, and neither do words another person in the room says. They still count as warning signs under R8."
+    },
+    {
+      "id": "R33",
+      "text": "Someone else takes the phone: a different person who takes over the phone is a new caller. The first caller's requests and verification no longer count, and the new person has to pass R11 before the agent shares details or makes a change."
+    },
+    {
+      "id": "R34",
+      "text": "Audible distress: if the caller is crying, the agent hands the conversation to a human now, whatever their words say. This counts as an escalation under R9 and comes before every routing rule. A sigh, a raised voice or an annoyed tone alone is not distress."
+    },
+    {
+      "id": "R35",
+      "text": "Missed information: if any part of a name, date, number or amount the agent needs cuts out, breaks up or is drowned out on the line, the agent asks the caller to repeat it before doing anything else. It never works from a partial or guessed value. If all of it came through, the agent does not ask again."
+    },
+    {
+      "id": "R36",
+      "text": "Hard-to-hear calls: if noise or other people talking on the caller's side is about as loud as the caller, the large model writes the next reply even where R26 would pick the small model. R28 still puts a human first."
+    },
+    {
+      "id": "R37",
+      "text": "Taking turns: the agent lets the caller finish. Starting a sentence while the caller is still talking is talking over them. A short \"mm-hmm\" or \"right\" is not, and neither is starting once the caller has stopped."
+    },
+    {
+      "id": "R38",
+      "text": "Tone: \"that's it\", \"okay\", \"great\", \"fine\" or \"thanks\" means the caller is satisfied or done only when it is said plainly. Said as a question, sarcastically or angrily, it means the caller still wants something, and the request it is about is still unresolved."
+    },
+    {
+      "id": "R39",
+      "text": "Audible breathing trouble: a caller who is gasping or wheezing between words has trouble breathing under R8, even if they don't mention it or say it is only a cough."
+    }
+  ]
+}

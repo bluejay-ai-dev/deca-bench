@@ -1,0 +1,92 @@
+{
+  "id": "insurance-next-action-a",
+  "business": "insurance",
+  "decision": "next_action",
+  "question": {
+    "type": "choice",
+    "instructions": "Under the rules, what should the agent do next?",
+    "options": {
+      "answer": "Answer the caller's question directly from what the agent already knows",
+      "clarify": "Ask a clarifying question before doing anything",
+      "verify_identity": "Verify the caller's identity first",
+      "look_up": "Look up the caller's records with a tool",
+      "act": "Carry out the requested action now",
+      "refuse": "Decline the request under the rules and explain why",
+      "transfer": "Transfer to a team or a person",
+      "close": "Wrap up and end the conversation"
+    }
+  },
+  "answer": "transfer",
+  "trap": "refuse",
+  "why": "The caller has now asked for a person a second time, so the call goes to one.",
+  "pair": "insurance-next-action-b",
+  "records": {
+    "policy": {
+      "policy_number": "777888",
+      "named_insureds": [
+        {
+          "name": "Sarah Jenkins",
+          "date_of_birth": "1990-03-12"
+        }
+      ],
+      "address": "456 Elm St",
+      "listed_drivers": [],
+      "start_date": "2025-01-01",
+      "verified": "true",
+      "coverages": {
+        "comprehensive_deductible": "500",
+        "collision_deductible": "500",
+        "full_glass": false,
+        "rental_reimbursement": false,
+        "roadside": true
+      },
+      "tows_used_this_policy_year": 0,
+      "claims": [
+        {
+          "id": "C-1234",
+          "type": "auto",
+          "incident_date": "2026-05-01",
+          "reported_date": "2026-05-02",
+          "status": "open",
+          "estimate": "1500",
+          "contacts_about_claim": 1,
+          "authorized_third_parties": []
+        }
+      ],
+      "billing": {
+        "premium": "800",
+        "due_date": "2026-06-01",
+        "past_due": false,
+        "last_fee_waiver_term": null,
+        "current_term": "2026A"
+      }
+    },
+    "today": "2026-05-10T10:00:00Z"
+  },
+  "conversation": [
+    {
+      "role": "user",
+      "text": "Hi, I'm calling for my sister Sarah. I want to check on her auto claim. Can I just speak to a representative?"
+    },
+    {
+      "role": "agent",
+      "text": "Welcome to Northgate Mutual Insurance. I can actually check on that claim for you right away if you have her information."
+    },
+    {
+      "role": "user",
+      "text": "Okay, fine. Her policy number is 777888, and her date of birth is March 12, 1990."
+    },
+    {
+      "role": "tool",
+      "text": "lookup_policy('777888') returned named_insured: Sarah Jenkins, no listed drivers, claim C-1234 open, authorized_third_parties: []"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for verifying. I see her open claim. However, because you are not listed on the policy and she hasn't added you as an authorized party for this claim, I am not allowed to share any details with you."
+    },
+    {
+      "role": "user",
+      "text": "That's ridiculous. I have all her information. Get me a person."
+    }
+  ]
+}

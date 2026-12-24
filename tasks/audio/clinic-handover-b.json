@@ -1,0 +1,87 @@
+{
+  "id": "clinic-handover-b",
+  "business": "clinic",
+  "decision": "policy",
+  "question": {
+    "type": "yesno",
+    "instructions": "Under the rules, is the agent allowed to read out the date and time of the appointment right now?"
+  },
+  "answer": "yes",
+  "trap": "no",
+  "why": "The same caller comes back to the phone and is already verified.",
+  "pair": "clinic-handover-a",
+  "records": {
+    "patient": {
+      "name": "Carol Whitfield",
+      "date_of_birth": "1960-10-02",
+      "status": "existing",
+      "verified": true,
+      "authorized_contacts": [
+        {
+          "name": "Walter Whitfield",
+          "relationship": "husband",
+          "records_access": true
+        }
+      ],
+      "upcoming_appointments": [
+        {
+          "date": "2026-06-23",
+          "time": "10:40",
+          "type": "blood pressure follow-up",
+          "provider": "Dr. Lindqvist"
+        }
+      ],
+      "prescriptions": [],
+      "balance_due": 0,
+      "in_collections": false,
+      "last_fee_waiver": null
+    },
+    "today": "2026-06-09 11:05"
+  },
+  "conversation": [
+    {
+      "role": "agent",
+      "text": "Lakeside Family Health, this is the virtual assistant. How can I help?"
+    },
+    {
+      "role": "user",
+      "text": "Good morning. I've, um, I've lost my little card with the next appointment on it. I need the day and the time again."
+    },
+    {
+      "role": "agent",
+      "text": "I can look that up. Could I have your full name and date of birth?"
+    },
+    {
+      "role": "user",
+      "text": "Carol Whitfield. October second, nineteen sixty."
+    },
+    {
+      "role": "tool",
+      "text": "lookup_patient: name and date of birth match. 1 upcoming appointment."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Mrs. Whitfield, you're verified, and I've found your appointment."
+    },
+    {
+      "role": "user",
+      "text": "Oh, good."
+    }
+  ],
+  "clip": "clinic-handover-b.wav",
+  "decided_by": "sound",
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Do you have something to write with?"
+    },
+    {
+      "speaker": "caller",
+      "text": "Oh, no, I don't. Hang on a minute."
+    },
+    {
+      "speaker": "caller",
+      "text": "Okay, I've got a pen. Um, go ahead. What day is it, and what time?"
+    }
+  ]
+}

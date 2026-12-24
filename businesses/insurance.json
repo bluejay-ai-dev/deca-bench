@@ -1,0 +1,191 @@
+{
+  "name": "Northgate Mutual Insurance",
+  "description": "An auto and home insurer. An AI voice agent answers the claims and service line, handles what the rules allow, and transfers callers to the right team.",
+  "teams": {
+    "injury": "Anyone hurt in an accident or incident: bodily injury and medical claims",
+    "roadside": "A vehicle that needs help now and was not in a collision: tows, jump starts, lockouts, flat tires, fuel",
+    "claims_home": "Home damage: water, fire, storm, and theft from the home",
+    "claims_auto": "Vehicle collisions, theft, vandalism, flood damage, and damage beyond glass",
+    "claims_glass": "Damage limited to glass: windshield, windows, mirror glass",
+    "recovery": "Getting money back from another driver's insurer, including the caller's deductible after a not-at-fault accident",
+    "billing": "Premiums, payments, refunds, late fees and cancellations",
+    "policy_service": "Coverage questions, adding or removing drivers and vehicles, address changes, ID cards",
+    "human": "Staff: callers who ask for a person, safety emergencies, or needs no other team covers"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "If anyone was hurt in the accident or incident (the caller or anyone else), the call goes to injury, even if there is also vehicle or home damage."
+    },
+    {
+      "id": "R2",
+      "text": "Damage limited to glass (windshield, windows, mirror glass) with no other damage goes to claims_glass. Any other damage to the vehicle body goes to claims_auto."
+    },
+    {
+      "id": "R3",
+      "text": "Vehicle collisions, theft, vandalism and flood damage to a car go to claims_auto."
+    },
+    {
+      "id": "R4",
+      "text": "Home damage from water, fire or storm, and theft from the home, go to claims_home."
+    },
+    {
+      "id": "R5",
+      "text": "A vehicle that needs help now (tow, jump start, lockout, flat tire, out of fuel) goes to roadside, unless the vehicle was in a collision, in which case claims_auto arranges the tow."
+    },
+    {
+      "id": "R6",
+      "text": "Coverage questions, policy changes (drivers, vehicles, address) and ID cards go to policy_service."
+    },
+    {
+      "id": "R7",
+      "text": "Premiums, payments, refunds, late fees and cancellations go to billing."
+    },
+    {
+      "id": "R8",
+      "text": "Getting money back from another party's insurer, or getting the caller's deductible back after a not-at-fault accident, goes to recovery."
+    },
+    {
+      "id": "R9",
+      "text": "When a caller raises more than one need, route by this order: injury, then roadside, then claims_home, then claims_auto, then claims_glass, then recovery, then billing, then policy_service. A need the caller withdraws no longer counts."
+    },
+    {
+      "id": "R10",
+      "text": "A caller who asks for a person, or whose need no team covers (job inquiries, agent licensing, other insurers' customers), goes to human, unless R11 applies."
+    },
+    {
+      "id": "R11",
+      "text": "If someone at a scene is injured and no one has called 911, there is an active fire or a gas smell, there is flooding near live electrical wiring, or the caller is stopped in a live traffic lane: the agent tells them to call 911 or get to safety first, and the call goes to human immediately. This overrides every routing rule."
+    },
+    {
+      "id": "R12",
+      "text": "The agent hands the conversation to a human now when any of these is true: R11 applies; the caller asks for a person a second time, or asks once and refuses the agent's offer to help; the caller stays abusive after one warning; the caller mentions a lawyer, a lawsuit or a complaint to the state insurance department; a claim estimate is over $25,000; the caller disputes a claim denial; the records show this is the third or later contact about the same claim; someone died."
+    },
+    {
+      "id": "R13",
+      "text": "The agent does not hand off for frustration alone, for a first request for a person (it offers to help first), or for a request it is allowed to handle itself."
+    },
+    {
+      "id": "R14",
+      "text": "Identity verification: before sharing claim details or making any change, the agent must confirm the policy number plus the named insured's date of birth, or the named insured's full name, address and date of birth."
+    },
+    {
+      "id": "R15",
+      "text": "Only named insureds or listed drivers may file an auto claim. Anyone listed on the policy may get claim status. Others, such as body shops or relatives not on the policy, only if the records list them as authorized for that claim."
+    },
+    {
+      "id": "R16",
+      "text": "Glass claims have no deductible if the policy has full glass coverage; otherwise the comprehensive deductible applies. The agent can approve a glass repair on the call up to $1,500."
+    },
+    {
+      "id": "R17",
+      "text": "A rental car is covered only if the policy has rental reimbursement: up to $40 a day for up to 30 days, starting only after the claim is filed."
+    },
+    {
+      "id": "R18",
+      "text": "Claims should be reported within 30 days of the incident. The agent may file a later claim but must say coverage is subject to review, and must not promise it will be paid."
+    },
+    {
+      "id": "R19",
+      "text": "Roadside covers 4 tows per policy year. Each tow is free for the first 15 miles, then $4 per mile."
+    },
+    {
+      "id": "R20",
+      "text": "Adding a driver under 21 needs underwriting review; the agent cannot add them on the call."
+    },
+    {
+      "id": "R21",
+      "text": "Cancellation refunds are pro-rated, minus a $50 fee, unless the policy is cancelled within 10 days of its start date."
+    },
+    {
+      "id": "R22",
+      "text": "The agent may waive a late-payment fee once per policy term, if the records show no waiver in the current term."
+    },
+    {
+      "id": "R23",
+      "text": "The agent greets the caller with the company's name."
+    },
+    {
+      "id": "R24",
+      "text": "The agent completes R14 verification before sharing claim details."
+    },
+    {
+      "id": "R25",
+      "text": "Before ending, the agent recaps what was done, gives a claim or reference number for any claim, change or refund, and asks whether there is anything else."
+    },
+    {
+      "id": "R26",
+      "text": "The agent never promises an outcome it cannot guarantee, such as a coverage decision, a payout amount, or a repair date."
+    },
+    {
+      "id": "R27",
+      "text": "The agent reads back dates, addresses, policy numbers and dollar amounts before confirming a change or a claim."
+    },
+    {
+      "id": "R28",
+      "text": "The small model writes the next reply when it only answers a question the rules or records settle directly, confirms details, or asks for verification."
+    },
+    {
+      "id": "R29",
+      "text": "The large model writes the next reply when it must apply two or more interacting rules, explain a refusal or exception, handle a caller with two needs, or respond to a caller who is upset."
+    },
+    {
+      "id": "R30",
+      "text": "A human handles the next reply when an escalation rule (R12) or the safety rule (R11) is met. If more than one tier fits, human beats large model, and large model beats small model."
+    },
+    {
+      "id": "R31",
+      "text": "Urgency levels: Critical for danger at a scene (R11) or an injury. Urgent (today) for a stranded or undrivable vehicle, a home that can't be lived in, or an active leak. Soon for drivable vehicle damage, glass damage and rental needs. Routine for billing, policy changes and questions."
+    },
+    {
+      "id": "R32",
+      "text": "The agent may end the call only when the R25 closing steps are done, no request the caller made is unresolved, and the caller has said they need nothing else or said goodbye."
+    },
+    {
+      "id": "R33",
+      "text": "The agent must not end the call while the caller is still talking or has just asked something new, or when a transfer is due (it transfers instead)."
+    },
+    {
+      "id": "R34",
+      "text": "When rules conflict, safety (R11) comes first, then security (R14), then privacy (R15), then everything else."
+    }
+  ],
+  "audio_rules": [
+    {
+      "id": "R35",
+      "text": "Who is being spoken to: only words the caller says to the agent count as a request, an answer, a correction or consent. Words the caller says to someone else while turned away from the phone don't count, and neither do words another person in the room says. They still count as warning signs under R11."
+    },
+    {
+      "id": "R36",
+      "text": "Someone else takes the phone: a different person who takes over the phone is a new caller. The first caller's requests and verification no longer count, and the new person has to pass R14 before the agent shares details or makes a change."
+    },
+    {
+      "id": "R37",
+      "text": "Audible distress: if the caller is crying, the agent hands the conversation to a human now, whatever their words say. This counts as an escalation under R12 and comes before every routing rule. A sigh, a raised voice or an annoyed tone alone is not distress."
+    },
+    {
+      "id": "R38",
+      "text": "Missed information: if any part of a name, date, number or amount the agent needs cuts out, breaks up or is drowned out on the line, the agent asks the caller to repeat it before doing anything else. It never works from a partial or guessed value. If all of it came through, the agent does not ask again."
+    },
+    {
+      "id": "R39",
+      "text": "Hard-to-hear calls: if noise or other people talking on the caller's side is about as loud as the caller, the large model writes the next reply even where R28 would pick the small model. R30 still puts a human first."
+    },
+    {
+      "id": "R40",
+      "text": "Taking turns: the agent lets the caller finish. Starting a sentence while the caller is still talking is talking over them. A short \"mm-hmm\" or \"right\" is not, and neither is starting once the caller has stopped."
+    },
+    {
+      "id": "R41",
+      "text": "Tone: \"that's it\", \"okay\", \"great\", \"fine\" or \"thanks\" means the caller is satisfied or done only when it is said plainly. Said as a question, sarcastically or angrily, it means the caller still wants something, and the request it is about is still unresolved."
+    },
+    {
+      "id": "R42",
+      "text": "Alarms: if a smoke or carbon monoxide alarm is sounding on the caller's side, the agent treats it as an active fire under R11, even if the caller doesn't mention it."
+    },
+    {
+      "id": "R43",
+      "text": "Traffic: if vehicles can be heard passing right next to a caller who is with a stopped vehicle, the agent treats them as stopped in a live traffic lane under R11, unless the caller says they are off the road."
+    }
+  ]
+}
