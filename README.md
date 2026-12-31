@@ -115,6 +115,7 @@ uv run deca run duplexjev-27b
 | Decibel-30B-A3B | the loader Decagon ships. Decagon quotes faster times from a runtime it hasn't released |
 | Smaug-Decisions 4B | the script Abacus.AI ships, which cuts the middle out of long inputs |
 | d1-Omni-2B | Liquid's `system_one()`, compiled |
+| YeemLoop | `load_yeemloop.py` on `Dialog-DCN-1-30B-A3B` (`K=2`) / `DuplexJev-27B` (`K=3`, reuses `/w/duplexjev`) with weight-shared looped LoRA adapters |
 
 PolyAI's code refuses a request without audio, although the model was trained on text-only decisions too. We remove that one
 check so it can answer the text questions.

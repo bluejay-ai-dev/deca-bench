@@ -36,6 +36,8 @@ MODELS = {
     "smaug-decisions-4b": Model("Smaug-Decisions 4B", "self", ("smaug", "4B")),
     "clef-omni": Model("Clef-Omni", "self", ("clef_omni", "30B-A3B")),
     "d1-omni-2b": Model("Liquid d1-Omni-2B", "self", ("d1_omni", "2B")),
+    "yeemloop-30b-a3b": Model("YeemLoop-Dialog-DCN-30B", "self", ("yeemloop", "30B-A3B"), tries=1),
+    "yeemloop-duplexjev-27b": Model("YeemLoop-DuplexJev-27B", "self", ("yeemloop", "DuplexJev-27B"), tries=1),
     # GPT-6.1 Sol can't turn reasoning off; low is its lowest setting.
     "gpt-6.1-sol-high": Model("GPT-6.1 Sol (high)", "reference", ("openai", "gpt-6.1-sol", {"reasoning_effort": "high"}), TEXT, 2.0, 10.0),
     "gpt-6.1-sol-low": Model("GPT-6.1 Sol (low)", "reference", ("openai", "gpt-6.1-sol", {"reasoning_effort": "low"}), TEXT, 2.0, 10.0),
